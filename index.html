@@ -880,11 +880,29 @@ function renderSurahs(list) {
     </div>`).join('');
 }
 
+// تطبيع عربي: شيل التشكيل والتطويل وتوحيد الهمزات والألف والياء والتاء، وتوحيد الأرقام العربية
+function normalizeAr(input) {
+  let s = (input || '').toString().trim().toLowerCase();
+  s = s.replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, '');
+  s = s.replace(/[\u0660-\u0669]/g, d => String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48));
+  s = s.replace(/[\u06F0-\u06F9]/g, d => String.fromCharCode(d.charCodeAt(0) - 0x06F0 + 48));
+  s = s.replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ء/g, '').replace(/ة/g, 'ه');
+  return s.replace(/\s+/g, ' ').trim();
+}
+
 function handleSearch(query) {
-  const q = query.trim();
-  document.getElementById('searchClear').classList.toggle('visible', q.length > 0);
-  if (!q) { renderSurahs(state.surahs); return; }
-  const filtered = state.surahs.filter(s => s.name.includes(q) || s.englishName.toLowerCase().includes(q.toLowerCase()) || s.englishNameTranslation.toLowerCase().includes(q.toLowerCase()) || s.number.toString() === q);
+  const raw = query.trim();
+  document.getElementById('searchClear').classList.toggle('visible', raw.length > 0);
+  if (!raw) { renderSurahs(state.surahs); return; }
+  const q = normalizeAr(raw);
+  const filtered = state.surahs.filter(s => {
+    const num = normalizeAr(s.number);
+    return normalizeAr(s.name).includes(q) ||
+      normalizeAr('سورة ' + s.name).includes(q) ||
+      normalizeAr(s.englishName).includes(q) ||
+      normalizeAr(s.englishNameTranslation).includes(q) ||
+      num === q || num.startsWith(q);
+  });
   renderSurahs(filtered);
 }
 function clearSearch() { document.getElementById('searchBox').value = ''; handleSearch(''); }
