@@ -1,6 +1,9 @@
-8e1b249f96c4f16c7aa358a37ceb9330  qorin-1.0.83-3083-armeabi-v7a.zip
 910c367d0e3fff660cf09b32dba90d01  qorin-1.0.83-3083-arm64-v8a.zip
+8e1b249f96c4f16c7aa358a37ceb9330  qorin-1.0.83-3083-armeabi-v7a.zip
 56f1329425da21f98eb5bbcee3340f1b  qorin-1.0.83-3083-universal.zip
-38cfdd870eadafc70a554917296d9c36  qorin-1.0.84-3084-armeabi-v7a.zip
 306f591e7562760da2209036a3260231  qorin-1.0.84-3084-arm64-v8a.zip
+38cfdd870eadafc70a554917296d9c36  qorin-1.0.84-3084-armeabi-v7a.zip
 fc7f86640cc50295dc58443242688e11  qorin-1.0.84-3084-universal.zip
+52eddb92dbb641a3086e27257a2b0408  qorin-1.0.85-3085-arm64-v8a.zip
+85877ad1fd3b760a2a636b4a26e69b90  qorin-1.0.85-3085-armeabi-v7a.zip
+d52dcb699e79f0f2fb8c60a0c9b426bd  qorin-1.0.85-3085-universal.zip
