@@ -1,0 +1,4 @@
+3b7688e67ed0d187eed5cd247b6e0c36  qorin-1.0.90-3090-arm64-v8a-lite.apk
+c97e8052dd6097f970545a240b03a702  qorin-1.0.90-3090-arm64-v8a.apk
+ae197167e0aa1a797ecb49734c7235c6  qorin-1.0.90-3090-armeabi-v7a-lite.apk
+70990a8f56aca36224055f0a86399834  qorin-1.0.90-3090-armeabi-v7a.apk
